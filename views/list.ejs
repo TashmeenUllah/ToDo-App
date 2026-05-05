@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task List</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+    <%- include ('navbar')%>
+
+        <div class="container">
+
+            <h1>Task List Page</h1>
+
+            <form id="multideleteForm" action="/multidelete" method="POST">
+
+        <button type="submit" class="delete-item" style="margin-bottom: 10px;">
+
+            Delete Selected Tasks
+        </button>
+
+    </form>
+
+            <ul class="task-list">
+
+                <% for(let task=0; task<result.length; task++) { %>
+
+                    <li class="task-item">
+
+                        <div class="task-title">
+
+                            <%= result[task].title %>
+
+                        </div>
+
+                        <div class="task-description">
+
+                            <%= result[task].description %>
+
+                        </div>
+
+                        <!-- <a href="/delete/<%= result[task]._id %>" class = "delete-item">Delete</a> -->
+
+                       
+
+                        <div class="task-actions">
+
+                           <input type="checkbox" 
+
+                           name="selectedtask" 
+
+                           value="<%= result[task]._id %>"
+                           
+                           form="multideleteForm">  <!-- ✅ links to form by id -->
+
+                            <form action="/delete/<%= result[task]._id %>" method="POST">
+
+                                <button type="submit" class="delete-item">Delete</button>
+
+                            </form>
+
+                            <form action="/update/<%= result[task]._id %>" method="GET">
+
+                                <button type="submit" class="update-item">Update</button>
+
+                            </form>
+
+                        </div>
+
+                    </li>
+
+                    <% } %>
+
+            </ul>
+
+        </div>
+
+</body>
+
+</html>
